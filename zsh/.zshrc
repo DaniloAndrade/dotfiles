@@ -157,3 +157,7 @@ export PATH="${HOME}/.antigravity/antigravity/bin:$PATH"
 
 # direnv
 eval "$(direnv hook zsh)"
+
+
+# Added by Antigravity CLI installer
+export PATH="${HOME}/.local/bin:$PATH"
