@@ -1,17 +1,21 @@
 #!/bin/bash
-
 source "$HOME/.config/sketchybar/colors.sh"
 
-# Fires via exec-on-workspace-change (aerospace.toml), which reliably sets
-# AEROSPACE_FOCUSED_WORKSPACE. An earlier version queried
-# `aerospace list-workspaces --focused` instead, wired to the more general
-# on-focus-changed callback — that version is preserved in git history at
-# commit 4d47248 if this ever needs to be reverted.
+# Triggered on workspace change (via aerospace.toml or sketchybar event)
+FOCUSED="${AEROSPACE_FOCUSED_WORKSPACE:-$(aerospace list-workspaces --focused 2>/dev/null)}"
 
 for ws in DEV WEB COMM DOCS PERSONAL MONITORING; do
-  if [ "$ws" = "$AEROSPACE_FOCUSED_WORKSPACE" ]; then
-    sketchybar --set "workspace_${ws}" background.color="$COLOR_WORKSPACE_FOCUSED" label.color="$COLOR_BG"
+  if [ "$ws" = "$FOCUSED" ]; then
+    sketchybar --set "workspace_${ws}" \
+      background.color="$COLOR_WORKSPACE_FOCUSED" \
+      background.border_color="$COLOR_BORDER_ACTIVE" \
+      background.border_width=1 \
+      label.color="$COLOR_FG_DARK"
   else
-    sketchybar --set "workspace_${ws}" background.color="$COLOR_BG" label.color="$COLOR_FG"
+    sketchybar --set "workspace_${ws}" \
+      background.color="$COLOR_BG_MUTED" \
+      background.border_color="$COLOR_BORDER" \
+      background.border_width=1 \
+      label.color="$COLOR_FG_DIM"
   fi
 done
