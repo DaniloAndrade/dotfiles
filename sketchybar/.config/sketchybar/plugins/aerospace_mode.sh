@@ -2,12 +2,10 @@
 source "$HOME/.config/sketchybar/colors.sh"
 source "$HOME/.config/sketchybar/icons.sh"
 
-MODE="${AEROSPACE_MODE:-$1}"
-
-# Fallback: query aerospace if MODE is empty
-if [ -z "$MODE" ]; then
-  MODE="main"
-fi
+# on-mode-changed doesn't pass the new mode via env var or argument
+# (unlike on-focus-changed/AEROSPACE_FOCUSED_WORKSPACE) — must query it.
+MODE="$(aerospace list-modes --current 2>/dev/null)"
+[ -z "$MODE" ] && MODE="main"
 
 case "$MODE" in
   "window")
