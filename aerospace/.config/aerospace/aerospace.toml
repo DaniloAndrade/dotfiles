@@ -24,7 +24,7 @@ gaps.inner.horizontal = 8
 gaps.inner.vertical = 8
 gaps.outer.left = 8
 gaps.outer.right = 8
-gaps.outer.top = 8
+gaps.outer.top = 50 # espaço reservado p/ sketchybar (y_offset=6 + height=36 + respiro=8)
 gaps.outer.bottom = 8
 
 [mode.main.binding]
