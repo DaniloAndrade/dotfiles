@@ -1,13 +1,15 @@
 #!/bin/bash
 # JankyBorders — destaque visual da janela focada.
-# Cor cyan accent do tema coolnight (mesma usada no SketchyBar/Zellij),
-# hardcoded aqui em vez de dar source em sketchybar/colors.sh — pacotes
-# stow deste repo não dependem uns dos outros.
-ACTIVE_COLOR=0xff0FC5ED
+# Cor violeta escolhida por contraste WCAG (~4.6:1 contra branco E preto,
+# o ponto de equilíbrio matemático) — o cyan accent do tema coolnight
+# (0x0FC5ED) tem só ~2:1 contra fundos claros e sumia neles. Valor
+# hardcoded em vez de dar source em sketchybar/colors.sh — pacotes stow
+# deste repo não dependem uns dos outros.
+ACTIVE_COLOR="glow(0xff9D4EDD)"
 INACTIVE_COLOR=0x00000000  # transparente — só a janela focada mostra borda
 
 borders \
   active_color="$ACTIVE_COLOR" \
   inactive_color="$INACTIVE_COLOR" \
-  width=4.0 \
+  width=8.0 \
   style=round
