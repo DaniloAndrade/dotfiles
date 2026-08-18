@@ -1,15 +1,27 @@
 #!/bin/bash
+export LANG="en_US.UTF-8"  # brew caveat: borders exige locale UTF-8; o shell interativo já tem isso, mas launchd não herda
+
 # JankyBorders — destaque visual da janela focada.
 # Cor violeta escolhida por contraste WCAG (~4.6:1 contra branco E preto,
 # o ponto de equilíbrio matemático) — o cyan accent do tema coolnight
 # (0x0FC5ED) tem só ~2:1 contra fundos claros e sumia neles. Valor
 # hardcoded em vez de dar source em sketchybar/colors.sh — pacotes stow
 # deste repo não dependem uns dos outros.
+# Nota: 0x9D4EDD é visualmente próximo de COLOR_MODE_SERVICE (0xffA277FF) no
+# pacote sketchybar (indicador de modo SERVICE do AeroSpace) — pacotes stow
+# são independentes, mas quem mexer na paleta de um deve saber que coexistem.
 ACTIVE_COLOR="glow(0xff9D4EDD)"
 INACTIVE_COLOR=0x00000000  # transparente — só a janela focada mostra borda
 
+WIDTH=8.0
+STYLE=round
+
+# hidpi=<boolean> (man borders, default off) foi avaliado e deixado no padrão:
+# system_profiler SPDisplaysDataType reporta 3840x1080 sem linha "Retina"/
+# "scaled" — monitor externo padrão, então hidpi=on não teria efeito visível
+# aqui. Decisão, não esquecimento — reavaliar num display Retina/diferente.
 borders \
   active_color="$ACTIVE_COLOR" \
   inactive_color="$INACTIVE_COLOR" \
-  width=8.0 \
-  style=round
+  width="$WIDTH" \
+  style="$STYLE"
