@@ -1,7 +1,20 @@
 config-version = 2
 
-start-at-login = false
+start-at-login = true
 auto-reload-config = true
+
+# sobe sketchybar e borders junto quando o AeroSpace inicia (login item) —
+# ambos detectam processo já rodando e não duplicam em restart do AeroSpace.
+# https://nikitabobko.github.io/AeroSpace/goodies#show-aerospace-workspaces-in-sketchybar
+# caminho absoluto do binário (não do script): login items não passam por
+# path_helper, /opt/homebrew/bin não entra no PATH por padrão (mesmo caveat
+# do launchd, ver bordersrc/sketchybarrc). Sem args, "borders" sem instância
+# rodando lê ~/.config/borders/bordersrc sozinho (man borders) — resolve o
+# $HOME do usuário atual, portável entre máquinas.
+after-startup-command = [
+    'exec-and-forget /opt/homebrew/bin/sketchybar',
+    'exec-and-forget /opt/homebrew/bin/borders',
+]
 
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
