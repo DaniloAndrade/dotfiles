@@ -58,6 +58,13 @@ cmd-ctrl-alt-shift-tab = 'workspace-back-and-forth'
 # alterna o container atual entre tiles (lado a lado) e accordion (empilhado)
 cmd-ctrl-alt-shift-a = 'layout accordion tiles'
 
+# foco: toggle fullscreen nativo do AeroSpace (não macos-native-fullscreen —
+# fica dentro do workspace atual, não cria um Space novo). Toggle na mesma
+# tecla; as demais janelas ficam intactas atrás. Focar outra janela tiled
+# (h/j/k/l) enquanto em fullscreen sai do fullscreen automaticamente —
+# comportamento nativo do AeroSpace, não bug.
+cmd-ctrl-alt-shift-enter = 'fullscreen'
+
 # entra no modo window (mover/trocar/mandar janela pra outro workspace)
 cmd-ctrl-alt-shift-w = 'mode window'
 

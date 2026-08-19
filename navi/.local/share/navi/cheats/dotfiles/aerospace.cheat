@@ -15,6 +15,10 @@ echo "Hyper+Tab → workspace-back-and-forth"
 echo "Hyper+A → toggle tiles/accordion"
 
 % aerospace
+# Hyper+Enter → toggle fullscreen da janela focada (foco/deep work)
+echo "Hyper+Enter → toggle fullscreen (sai ao focar outra janela)"
+
+% aerospace
 # Hyper+W → entra no modo window (mover/trocar/mandar janela)
 echo "Hyper+W → entra no modo window"
 
