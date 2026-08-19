@@ -12,13 +12,38 @@ sketchybar --add item logo left \
                  padding_left=8 \
                  padding_right=6
 
-# Workspaces: DEV, WEB, COMM, DOCS, PERSONAL, MONITORING
+# Toggle expandir/recolher a lista de workspaces (começa recolhido — só o
+# workspace focado fica visível até o usuário clicar aqui).
+sketchybar --add item workspace_toggle left \
+           --set workspace_toggle \
+                 icon="$ICON_WORKSPACE_EXPAND" \
+                 icon.color="$COLOR_FG_DIM" \
+                 icon.padding_left=6 \
+                 icon.padding_right=6 \
+                 background.drawing=off \
+                 padding_left=2 \
+                 padding_right=2 \
+                 click_script="$HOME/.config/sketchybar/plugins/workspace_toggle.sh"
+
+# Workspaces: DEV, WEB, COMM, DOCS, PERSONAL, MONITORING — ícone em vez de
+# nome (bash 3.2 do macOS não tem array associativo, daí o case).
 for ws in DEV WEB COMM DOCS PERSONAL MONITORING; do
+  case "$ws" in
+    DEV) icon="$ICON_WORKSPACE_DEV" ;;
+    WEB) icon="$ICON_WORKSPACE_WEB" ;;
+    COMM) icon="$ICON_WORKSPACE_COMM" ;;
+    DOCS) icon="$ICON_WORKSPACE_DOCS" ;;
+    PERSONAL) icon="$ICON_WORKSPACE_PERSONAL" ;;
+    MONITORING) icon="$ICON_WORKSPACE_MONITORING" ;;
+  esac
+
   sketchybar --add item "workspace_${ws}" left \
              --set "workspace_${ws}" \
-                   label="$ws" \
-                   label.font="JetBrainsMono Nerd Font:Bold:11.5" \
-                   label.color="$COLOR_FG_DIM" \
+                   icon="$icon" \
+                   icon.color="$COLOR_FG_DIM" \
+                   icon.padding_left=8 \
+                   icon.padding_right=8 \
+                   label.drawing=off \
                    background.color="$COLOR_BG_MUTED" \
                    background.corner_radius=6 \
                    background.height=24 \

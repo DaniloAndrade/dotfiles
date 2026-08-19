@@ -36,6 +36,7 @@ sketchybar --bar \
 sketchybar --default \
   icon.font="JetBrainsMono Nerd Font:Bold:13.0" \
   icon.color="$COLOR_ACCENT" \
+  icon.padding_right=6 \
   label.font="JetBrainsMono Nerd Font:Bold:12.0" \
   label.color="$COLOR_FG" \
   background.color="$COLOR_BG_CONTAINER" \
