@@ -1,4 +1,5 @@
 #!/bin/bash
+export PATH="/opt/homebrew/bin:$PATH"  # launchd não herda o PATH do login shell — sketchybar/aerospace ficam fora do PATH mínimo (/usr/bin:/bin:/usr/sbin:/sbin)
 source "$HOME/.config/sketchybar/colors.sh"
 
 # Triggered on workspace change (via aerospace.toml or sketchybar event)

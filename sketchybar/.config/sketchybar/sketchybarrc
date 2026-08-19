@@ -5,6 +5,8 @@
 # Window Manager: AeroSpace
 # ==============================================================================
 
+export PATH="/opt/homebrew/bin:$PATH"  # launchd não herda o PATH do login shell — sketchybar/aerospace ficam fora do PATH mínimo (/usr/bin:/bin:/usr/sbin:/sbin)
+
 CONFIG_DIR="$HOME/.config/sketchybar"
 
 source "$CONFIG_DIR/colors.sh"

@@ -1,5 +1,6 @@
 #!/bin/bash
 export LANG="en_US.UTF-8"  # brew caveat: borders exige locale UTF-8; o shell interativo já tem isso, mas launchd não herda
+export PATH="/opt/homebrew/bin:$PATH"  # launchd não herda o PATH do login shell — borders fica fora do PATH mínimo (/usr/bin:/bin:/usr/sbin:/sbin)
 
 # JankyBorders — destaque visual da janela focada.
 # Cor violeta escolhida por contraste WCAG (~4.6:1 contra branco E preto,
