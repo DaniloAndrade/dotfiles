@@ -52,5 +52,5 @@ for ws in DEV WEB COMM DOCS PERSONAL MONITORING; do
                    background.drawing=on \
                    padding_left=3 \
                    padding_right=3 \
-                   click_script="aerospace workspace ${ws}"
+                   click_script="$HOME/.config/sketchybar/plugins/workspace_click.sh ${ws}"
 done

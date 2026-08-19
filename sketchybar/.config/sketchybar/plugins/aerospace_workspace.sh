@@ -13,6 +13,7 @@ for ws in DEV WEB COMM DOCS PERSONAL MONITORING; do
       background.border_color="$COLOR_BORDER_ACTIVE" \
       background.border_width=1 \
       icon.color="$COLOR_FG_DARK" \
+      label.drawing=off \
       drawing=on
   else
     sketchybar --set "workspace_${ws}" \
@@ -20,6 +21,7 @@ for ws in DEV WEB COMM DOCS PERSONAL MONITORING; do
       background.border_color="$COLOR_BORDER" \
       background.border_width=1 \
       icon.color="$COLOR_FG_DIM" \
+      label.drawing=off \
       drawing=off
   fi
 done
