@@ -78,4 +78,7 @@ end
 local workspace_click = require("plugins.workspace_click")
 workspace_click.register(M.workspace_items)
 
+local workspace_toggle = require("plugins.workspace_toggle")
+workspace_toggle.register(M.workspace_items, M.toggle_item)
+
 return M
