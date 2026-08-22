@@ -15,5 +15,5 @@ sketchybar --add item volume right \
                  padding_left=3 \
                  padding_right=3 \
                  script="$HOME/.config/sketchybar/plugins/volume.sh" \
-                 click_script="osascript -e 'set volume output muted not (output muted of (get volume settings))' && sketchybar --set volume script=\"$HOME/.config/sketchybar/plugins/volume.sh\"" \
+                 click_script="osascript -e 'if output muted of (get volume settings) is not missing value then set volume output muted not (output muted of (get volume settings))' && sketchybar --set volume script=\"$HOME/.config/sketchybar/plugins/volume.sh\"" \
            --subscribe volume volume_change

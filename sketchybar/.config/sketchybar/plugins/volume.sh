@@ -11,6 +11,19 @@ else
   MUTED="$(osascript -e "output muted of (get volume settings)" 2>/dev/null)"
 fi
 
+# O dispositivo de saída padrão às vezes não expõe volume/mute controlável via
+# CoreAudio (ex.: alto-falantes de monitor externo por DisplayPort/HDMI, sem
+# fone conectado) — osascript retorna "missing value" pros dois nesse caso.
+# Mesmo tratamento do wifi.sh: nunca jogar o placeholder cru na UI.
+if ! [[ "$VOLUME" =~ ^[0-9]+$ ]]; then
+  sketchybar --set volume \
+    icon="$ICON_VOLUME_MUTED" \
+    icon.color="$COLOR_FG_DIM" \
+    label="—" \
+    label.color="$COLOR_FG_DIM"
+  exit 0
+fi
+
 if [ "$MUTED" = "true" ] || [ "$VOLUME" -eq 0 ]; then
   ICON="$ICON_VOLUME_MUTED"
   COLOR="$COLOR_RED"
