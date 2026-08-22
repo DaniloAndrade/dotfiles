@@ -54,7 +54,6 @@ sketchybar --default \
 # 3. Load Modular Items
 # ------------------------------------------------------------------------------
 # Left: Workspaces & Window Manager
-source "$CONFIG_DIR/items/spaces.sh"
 source "$CONFIG_DIR/items/mode.sh"
 source "$CONFIG_DIR/items/front_app.sh"
 
@@ -70,7 +69,6 @@ source "$CONFIG_DIR/items/clock.sh"
 # ------------------------------------------------------------------------------
 # 4. Initial Sync & State Updates
 # ------------------------------------------------------------------------------
-AEROSPACE_FOCUSED_WORKSPACE=$(aerospace list-workspaces --focused 2>/dev/null) "$CONFIG_DIR/plugins/aerospace_workspace.sh"
 "$CONFIG_DIR/plugins/aerospace_mode.sh"
 "$CONFIG_DIR/plugins/front_app.sh"
 "$CONFIG_DIR/plugins/volume.sh"
@@ -78,5 +76,29 @@ AEROSPACE_FOCUSED_WORKSPACE=$(aerospace list-workspaces --focused 2>/dev/null) "
 "$CONFIG_DIR/plugins/battery.sh"
 "$CONFIG_DIR/plugins/clock.sh"
 "$CONFIG_DIR/plugins/media.sh"
+
+# ------------------------------------------------------------------------------
+# 5. Workspace subsystem — Lua companion process (frente D, em migração)
+# ------------------------------------------------------------------------------
+# Processo separado e persistente (mesmo padrão do borders neste repo) — só
+# ele fica inscrito nos eventos dos workspaces, sem fork de bash/jq por
+# evento. pkill evita duplicar a cada --reload; sem supervisor de crash/
+# restart nesta v1 (ver spec).
+#
+# O `lua` roda dentro de um wrapper `bash -c '...; :'` em vez de um `nohup
+# lua ...` direto por causa de um detalhe do SbarLua: seu event_loop() roda
+# um orphan_check() a cada 1s que chama exit(0) se getppid()==1. Assim que
+# ESTE script termina, o processo em background que ele criou é reparentado
+# ao launchd (PID 1) — e sem o wrapper, o companion Lua se mataria sozinho
+# ~1s depois (confirmado empiricamente: nohup lua ... & disown direto produz
+# um processo que morre em ~1-2s). O `bash -c` mantém um pai estável (o
+# próprio bash, sem essa lógica de orphan_check) entre o `lua` e o launchd,
+# então getppid() dentro do lua nunca vira 1. O `; :` depois do `lua "$1"` é
+# necessário para impedir a otimização de tail-call do bash — sem ele, bash
+# faria exec() direto no lua (colapsando os dois processos em um só e
+# recriando o mesmo bug).
+pkill -f "lua $CONFIG_DIR/lua/sketchybarrc.lua" 2>/dev/null
+nohup bash -c 'lua "$1"; :' _ "$CONFIG_DIR/lua/sketchybarrc.lua" >/tmp/sketchybar_lua.log 2>&1 &
+disown
 
 sketchybar --update
