@@ -75,4 +75,7 @@ for _, ws in ipairs(WORKSPACES) do
   })
 end
 
+local workspace_click = require("plugins.workspace_click")
+workspace_click.register(M.workspace_items)
+
 return M
