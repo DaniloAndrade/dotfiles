@@ -11,6 +11,14 @@ local aerospace_workspace = require("plugins.aerospace_workspace")
 aerospace_workspace.register(spaces.workspace_items, spaces.toggle_item)
 sbar.end_config()
 
+-- Before this migration, bash's items/spaces.sh was the first left-region
+-- source, so the actual left-to-right order was
+-- [logo][workspace_toggle][workspace_DEV..MONITORING][aerospace_mode][front_app].
+-- The Lua companion now spawns after sketchybarrc's other bash-created items,
+-- so its items get appended at the end of the bar instead. Reorder on every
+-- (re)start to restore that layout — fire-and-forget, no callback needed.
+sbar.exec("sketchybar --move aerospace_mode after workspace_MONITORING --move front_app after aerospace_mode")
+
 -- Initial sync — mirrors the bash sketchybarrc's block 4, which primed
 -- state from the actually-focused workspace at boot instead of waiting for
 -- the first workspace-change event.

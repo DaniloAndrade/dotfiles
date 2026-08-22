@@ -6,6 +6,12 @@ local WORKSPACES = { "DEV", "WEB", "COMM", "DOCS", "PERSONAL", "MONITORING" }
 local M = {}
 
 function M.apply(workspace_items, toggle_item, focused)
+  if focused == nil or focused == "" then
+    sbar.exec("aerospace list-workspaces --focused", function(result)
+      M.apply(workspace_items, toggle_item, (result or ""):gsub("%s+$", ""))
+    end)
+    return
+  end
   for _, ws in ipairs(WORKSPACES) do
     local item = workspace_items[ws]
     if ws == focused then
@@ -42,7 +48,9 @@ end
 function M.register(workspace_items, toggle_item)
   sbar.add("event", "aerospace_workspace_change")
   -- Any single item can be the subscription anchor for a broadcast-style
-  -- custom event; DEV is arbitrary.
+  -- custom event; DEV is arbitrary. NOTE: if DEV is ever renamed/removed
+  -- from WORKSPACES (here and in items/spaces.lua), this subscription
+  -- silently stops firing — focus highlighting would freeze with no error.
   workspace_items.DEV:subscribe("aerospace_workspace_change", function(env)
     M.apply(workspace_items, toggle_item, env.FOCUSED_WORKSPACE)
   end)

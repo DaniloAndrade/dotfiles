@@ -1,5 +1,8 @@
--- Ported 1:1 from ../colors.sh — keep both in sync until every widget that
--- reads colors.sh has migrated (see the Lua migration spec, "Fora de escopo").
+-- Ported from ../colors.sh — keep both in sync until every widget that reads
+-- colors.sh has migrated (see the Lua migration spec, "Fora de escopo").
+-- One intentional exception: WORKSPACE_APPS_BG below tracks a not-yet-
+-- committed bash color value (see this migration's ledger) — colors.sh
+-- doesn't have this key yet, colors.lua does, on purpose.
 return {
   BAR = "0xb3011423",
   BG = "0xff011423",
