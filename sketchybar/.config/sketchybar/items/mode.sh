@@ -17,4 +17,9 @@ sketchybar --add item aerospace_mode left \
                  background.border_width=1 \
                  background.drawing=on \
                  padding_left=8 \
-                 padding_right=4
+                 padding_right=4 \
+                 popup.background.color="$COLOR_BG" \
+                 popup.background.corner_radius=8 \
+                 popup.background.border_color="$COLOR_BORDER_ACTIVE" \
+                 popup.background.border_width=1 \
+                 popup.height=30

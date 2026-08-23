@@ -28,7 +28,11 @@ accordion-padding = 30
 focus-follows-mouse.enabled = false
 
 exec-on-workspace-change = ['/bin/bash', '-c', '/opt/homebrew/bin/sketchybar --trigger aerospace_workspace_change FOCUSED_WORKSPACE=$AEROSPACE_FOCUSED_WORKSPACE']
-on-mode-changed = ['exec-and-forget /Users/danilosandrade/.config/sketchybar/plugins/aerospace_mode.sh']
+on-mode-changed = [
+    'exec-and-forget /Users/danilosandrade/.config/sketchybar/plugins/aerospace_mode.sh',
+    # aerocheat: mostra popup no sketchybar com os binds do modo atual (fecha sozinho ao voltar pro main)
+    'exec-and-forget /Users/danilosandrade/workspace/aerocheat/renderers/sketchybar/aerocheat-popup.sh',
+]
 
 # 7=DEV 8=WEB 9=COMM 0=DOCS minus=PERSONAL equal=MONITORING (ver cmd-ctrl-alt-shift-N abaixo)
 persistent-workspaces = ["DEV", "WEB", "COMM", "DOCS", "PERSONAL", "MONITORING"]
@@ -73,6 +77,13 @@ cmd-ctrl-alt-shift-r = 'mode resize'
 
 # entra no modo service (reset de layout, floating avulso, fechar outras, join-with)
 cmd-ctrl-alt-shift-space = 'mode service'
+
+# aerocheat: overlay flutuante com os binds do modo main (fecha em qualquer tecla ou 5s)
+# nota: cmd-ctrl-alt-shift-slash não dispara nesse teclado ISO (testado ao
+# vivo 2x em 2026-08-23, inclusive com touch puro) — usar letra/dígito.
+# --aerocheat-bin explícito: sem isso o overlay chama "aerocheat" pelo nome
+# puro internamente, que não resolve com o PATH mínimo do exec-and-forget.
+cmd-ctrl-alt-shift-b = 'exec-and-forget /Users/danilosandrade/.cargo/bin/aerocheat-overlay main --aerocheat-bin /Users/danilosandrade/.cargo/bin/aerocheat'
 
 [mode.window.binding]
 h = 'move left'
