@@ -29,6 +29,10 @@ battery_plugin.register(battery.item)
 local clock = require("items.clock")
 local clock_plugin = require("plugins.clock")
 clock_plugin.register(clock.item)
+
+local media = require("items.media")
+local media_plugin = require("plugins.media")
+media_plugin.register(media.item)
 sbar.end_config()
 
 -- Before this migration, bash's items/spaces.sh was the first left-region
@@ -51,5 +55,6 @@ volume_plugin.sync(volume.item)
 wifi_plugin.sync(wifi.item)
 battery_plugin.sync(battery.item)
 clock_plugin.sync(clock.item)
+media_plugin.sync(media.item)
 
 sbar.event_loop()

@@ -56,15 +56,11 @@ sketchybar --default \
 # Left: Workspaces & Window Manager
 source "$CONFIG_DIR/items/mode.sh"
 
-# Center: Media Player
-source "$CONFIG_DIR/items/media.sh"
-
 
 # ------------------------------------------------------------------------------
 # 4. Initial Sync & State Updates
 # ------------------------------------------------------------------------------
 "$CONFIG_DIR/plugins/aerospace_mode.sh"
-"$CONFIG_DIR/plugins/media.sh"
 
 # ------------------------------------------------------------------------------
 # 5. Workspace subsystem — Lua companion process (frente D, em migração)
