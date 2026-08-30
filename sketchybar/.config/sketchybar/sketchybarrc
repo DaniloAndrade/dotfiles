@@ -56,7 +56,6 @@ sketchybar --default \
 # Left: Workspaces & Window Manager
 source "$CONFIG_DIR/items/mode.sh"
 
-
 # ------------------------------------------------------------------------------
 # 4. Initial Sync & State Updates
 # ------------------------------------------------------------------------------
@@ -83,7 +82,7 @@ source "$CONFIG_DIR/items/mode.sh"
 # faria exec() direto no lua (colapsando os dois processos em um só e
 # recriando o mesmo bug).
 pkill -f "lua $CONFIG_DIR/lua/sketchybarrc.lua" 2>/dev/null
-nohup bash -c 'lua "$1"; :' _ "$CONFIG_DIR/lua/sketchybarrc.lua" >/tmp/sketchybar_lua.log 2>&1 &
+nohup bash -c 'lua "$1"; :' _ "$CONFIG_DIR/lua/sketchybarrc.lua" >/dev/null 2>/tmp/sketchybar_lua.log &
 disown
 
 sketchybar --update
