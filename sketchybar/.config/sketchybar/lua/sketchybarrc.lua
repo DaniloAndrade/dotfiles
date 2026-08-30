@@ -18,6 +18,10 @@ local volume = require("items.volume")
 local volume_plugin = require("plugins.volume")
 volume_plugin.register(volume.item)
 
+local wifi = require("items.wifi")
+local wifi_plugin = require("plugins.wifi")
+wifi_plugin.register(wifi.item)
+
 local clock = require("items.clock")
 local clock_plugin = require("plugins.clock")
 clock_plugin.register(clock.item)
@@ -40,6 +44,7 @@ sbar.exec("aerospace list-workspaces --focused", function(result)
 end)
 front_app_plugin.sync(front_app.item)
 volume_plugin.sync(volume.item)
+wifi_plugin.sync(wifi.item)
 clock_plugin.sync(clock.item)
 
 sbar.event_loop()
