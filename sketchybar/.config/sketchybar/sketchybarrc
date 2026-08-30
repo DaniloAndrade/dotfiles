@@ -62,7 +62,6 @@ source "$CONFIG_DIR/items/media.sh"
 # Right: System & Hardware Status
 source "$CONFIG_DIR/items/wifi.sh"
 source "$CONFIG_DIR/items/battery.sh"
-source "$CONFIG_DIR/items/clock.sh"
 
 # ------------------------------------------------------------------------------
 # 4. Initial Sync & State Updates
@@ -70,7 +69,6 @@ source "$CONFIG_DIR/items/clock.sh"
 "$CONFIG_DIR/plugins/aerospace_mode.sh"
 "$CONFIG_DIR/plugins/wifi.sh"
 "$CONFIG_DIR/plugins/battery.sh"
-"$CONFIG_DIR/plugins/clock.sh"
 "$CONFIG_DIR/plugins/media.sh"
 
 # ------------------------------------------------------------------------------

@@ -17,6 +17,10 @@ front_app_plugin.register(front_app.item)
 local volume = require("items.volume")
 local volume_plugin = require("plugins.volume")
 volume_plugin.register(volume.item)
+
+local clock = require("items.clock")
+local clock_plugin = require("plugins.clock")
+clock_plugin.register(clock.item)
 sbar.end_config()
 
 -- Before this migration, bash's items/spaces.sh was the first left-region
@@ -36,5 +40,6 @@ sbar.exec("aerospace list-workspaces --focused", function(result)
 end)
 front_app_plugin.sync(front_app.item)
 volume_plugin.sync(volume.item)
+clock_plugin.sync(clock.item)
 
 sbar.event_loop()
