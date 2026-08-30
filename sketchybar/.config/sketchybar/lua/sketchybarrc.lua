@@ -22,6 +22,10 @@ local wifi = require("items.wifi")
 local wifi_plugin = require("plugins.wifi")
 wifi_plugin.register(wifi.item)
 
+local battery = require("items.battery")
+local battery_plugin = require("plugins.battery")
+battery_plugin.register(battery.item)
+
 local clock = require("items.clock")
 local clock_plugin = require("plugins.clock")
 clock_plugin.register(clock.item)
@@ -45,6 +49,7 @@ end)
 front_app_plugin.sync(front_app.item)
 volume_plugin.sync(volume.item)
 wifi_plugin.sync(wifi.item)
+battery_plugin.sync(battery.item)
 clock_plugin.sync(clock.item)
 
 sbar.event_loop()

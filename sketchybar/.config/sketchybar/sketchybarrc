@@ -59,14 +59,11 @@ source "$CONFIG_DIR/items/mode.sh"
 # Center: Media Player
 source "$CONFIG_DIR/items/media.sh"
 
-# Right: System & Hardware Status
-source "$CONFIG_DIR/items/battery.sh"
 
 # ------------------------------------------------------------------------------
 # 4. Initial Sync & State Updates
 # ------------------------------------------------------------------------------
 "$CONFIG_DIR/plugins/aerospace_mode.sh"
-"$CONFIG_DIR/plugins/battery.sh"
 "$CONFIG_DIR/plugins/media.sh"
 
 # ------------------------------------------------------------------------------
