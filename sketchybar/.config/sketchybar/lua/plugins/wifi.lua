@@ -1,5 +1,6 @@
 local colors = require("colors")
 local icons = require("icons")
+local util = require("util")
 
 local M = {}
 
@@ -20,10 +21,7 @@ function M.apply(item, link_active, ssid)
       label = { string = "Wi-Fi", color = colors.FG },
     })
   else
-    local label = ssid
-    if #ssid > 14 then
-      label = ssid:sub(1, 11) .. "..."
-    end
+    local label = util.truncate(ssid, 14)
     item:set({
       icon = { string = icons.WIFI, color = colors.ACCENT },
       label = { string = label, color = colors.FG },

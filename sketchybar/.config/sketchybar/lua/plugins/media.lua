@@ -1,5 +1,6 @@
 local colors = require("colors")
 local icons = require("icons")
+local util = require("util")
 
 local M = {}
 
@@ -13,10 +14,7 @@ function M.apply(item, state, track, artist)
     return
   end
 
-  local text = (track or "") .. " - " .. (artist or "")
-  if #text > 30 then
-    text = text:sub(1, 27) .. "..."
-  end
+  local text = util.truncate((track or "") .. " - " .. (artist or ""), 30)
 
   item:set({
     drawing = true,
