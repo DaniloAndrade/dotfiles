@@ -9,6 +9,10 @@ sbar.begin_config()
 local spaces = require("items.spaces")
 local aerospace_workspace = require("plugins.aerospace_workspace")
 aerospace_workspace.register(spaces.workspace_items, spaces.toggle_item)
+
+local front_app = require("items.front_app")
+local front_app_plugin = require("plugins.front_app")
+front_app_plugin.register(front_app.item)
 sbar.end_config()
 
 -- Before this migration, bash's items/spaces.sh was the first left-region
@@ -26,5 +30,6 @@ sbar.exec("aerospace list-workspaces --focused", function(result)
   local focused = (result or ""):gsub("%s+$", "")
   aerospace_workspace.apply(spaces.workspace_items, spaces.toggle_item, focused)
 end)
+front_app_plugin.sync(front_app.item)
 
 sbar.event_loop()

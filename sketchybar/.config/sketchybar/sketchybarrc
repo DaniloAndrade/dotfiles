@@ -55,7 +55,6 @@ sketchybar --default \
 # ------------------------------------------------------------------------------
 # Left: Workspaces & Window Manager
 source "$CONFIG_DIR/items/mode.sh"
-source "$CONFIG_DIR/items/front_app.sh"
 
 # Center: Media Player
 source "$CONFIG_DIR/items/media.sh"
@@ -70,7 +69,6 @@ source "$CONFIG_DIR/items/clock.sh"
 # 4. Initial Sync & State Updates
 # ------------------------------------------------------------------------------
 "$CONFIG_DIR/plugins/aerospace_mode.sh"
-"$CONFIG_DIR/plugins/front_app.sh"
 "$CONFIG_DIR/plugins/volume.sh"
 "$CONFIG_DIR/plugins/wifi.sh"
 "$CONFIG_DIR/plugins/battery.sh"
