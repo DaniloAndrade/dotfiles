@@ -1,10 +1,7 @@
 local colors = require("colors")
+local util = require("util")
 
 local M = {}
-
-local function trim(s)
-  return (s or ""):gsub("%s+$", "")
-end
 
 function M.apply(item, app)
   if app == nil or app == "" then
@@ -21,7 +18,7 @@ function M.sync(item)
   sbar.exec(
     "osascript -e 'tell application \"System Events\" to get name of first application process whose frontmost is true' 2>/dev/null",
     function(result)
-      M.apply(item, trim(result))
+      M.apply(item, util.trim(result))
     end
   )
 end

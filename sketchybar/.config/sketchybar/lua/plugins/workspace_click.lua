@@ -1,16 +1,13 @@
 local icon_map = require("plugins.icon_map")
+local util = require("util")
 
 local M = {}
-
-local function trim(s)
-  return (s or ""):gsub("%s+$", "")
-end
 
 function M.register(workspace_items)
   for ws, item in pairs(workspace_items) do
     item:subscribe("mouse.clicked", function(_)
       sbar.exec("aerospace list-workspaces --focused", function(focused_result)
-        local focused = trim(focused_result)
+        local focused = util.trim(focused_result)
         if ws ~= focused then
           sbar.exec("aerospace workspace " .. ws)
           return
@@ -27,7 +24,7 @@ function M.register(workspace_items)
           function(windows_result)
             local seen = {}
             local icon_list = {}
-            for app in trim(windows_result):gmatch("[^\r\n]+") do
+            for app in util.trim(windows_result):gmatch("[^\r\n]+") do
               if app ~= "" then
                 local icon = icon_map.lookup(app)
                 if not seen[icon] then

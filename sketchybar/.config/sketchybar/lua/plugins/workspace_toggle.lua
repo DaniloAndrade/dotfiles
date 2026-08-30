@@ -1,10 +1,7 @@
 local icons = require("icons")
+local util = require("util")
 
 local M = {}
-
-local function trim(s)
-  return (s or ""):gsub("%s+$", "")
-end
 
 function M.register(workspace_items, toggle_item)
   toggle_item:subscribe("mouse.clicked", function(_)
@@ -12,7 +9,7 @@ function M.register(workspace_items, toggle_item)
     if state.icon.value == icons.WORKSPACE_COLLAPSE then
       -- estava expandido -> recolhe, mostra só o focado
       sbar.exec("aerospace list-workspaces --focused", function(focused_result)
-        local focused = trim(focused_result)
+        local focused = util.trim(focused_result)
         for ws, item in pairs(workspace_items) do
           item:set({ drawing = (ws == focused) })
         end

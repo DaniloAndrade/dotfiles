@@ -4,10 +4,6 @@ local util = require("util")
 
 local M = {}
 
-local function trim(s)
-  return (s or ""):gsub("%s+$", "")
-end
-
 function M.apply(item, state, track, artist)
   if state ~= "playing" then
     item:set({ drawing = false })
@@ -27,7 +23,7 @@ function M.sync(item)
   sbar.exec(
     "osascript -e 'if application \"Spotify\" is running then tell application \"Spotify\" to get player state as string' 2>/dev/null",
     function(state_result)
-      local state = trim(state_result)
+      local state = util.trim(state_result)
       if state ~= "playing" then
         M.apply(item, state)
         return
@@ -38,7 +34,7 @@ function M.sync(item)
           sbar.exec(
             "osascript -e 'tell application \"Spotify\" to get artist of current track' 2>/dev/null",
             function(artist_result)
-              M.apply(item, state, trim(track_result), trim(artist_result))
+              M.apply(item, state, util.trim(track_result), util.trim(artist_result))
             end
           )
         end

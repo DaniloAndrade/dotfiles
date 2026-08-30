@@ -1,5 +1,6 @@
 local colors = require("colors")
 local icons = require("icons")
+local util = require("util")
 
 local WORKSPACES = { "DEV", "WEB", "COMM", "DOCS", "PERSONAL", "MONITORING" }
 
@@ -8,7 +9,7 @@ local M = {}
 function M.apply(workspace_items, toggle_item, focused)
   if focused == nil or focused == "" then
     sbar.exec("aerospace list-workspaces --focused", function(result)
-      M.apply(workspace_items, toggle_item, (result or ""):gsub("%s+$", ""))
+      M.apply(workspace_items, toggle_item, util.trim(result))
     end)
     return
   end

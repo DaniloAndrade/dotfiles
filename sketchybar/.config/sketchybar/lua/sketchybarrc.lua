@@ -4,6 +4,7 @@ package.cpath = package.cpath .. ";" .. os.getenv("HOME") .. "/.local/share/sket
 package.path = package.path .. ";" .. os.getenv("HOME") .. "/.config/sketchybar/lua/?.lua"
 
 sbar = require("sketchybar")
+local util = require("util")
 
 sbar.begin_config()
 local spaces = require("items.spaces")
@@ -47,7 +48,7 @@ sbar.exec("sketchybar --move aerospace_mode after workspace_MONITORING --move fr
 -- state from the actually-focused workspace at boot instead of waiting for
 -- the first workspace-change event.
 sbar.exec("aerospace list-workspaces --focused", function(result)
-  local focused = (result or ""):gsub("%s+$", "")
+  local focused = util.trim(result)
   aerospace_workspace.apply(spaces.workspace_items, spaces.toggle_item, focused)
 end)
 front_app_plugin.sync(front_app.item)

@@ -1,11 +1,8 @@
 local colors = require("colors")
 local icons = require("icons")
+local util = require("util")
 
 local M = {}
-
-local function trim(s)
-  return (s or ""):gsub("%s+$", "")
-end
 
 function M.apply(item, volume, muted)
   volume = tostring(volume or "")
@@ -40,7 +37,7 @@ end
 function M.sync(item)
   sbar.exec("osascript -e 'output volume of (get volume settings)' 2>/dev/null", function(vol_result)
     sbar.exec("osascript -e 'output muted of (get volume settings)' 2>/dev/null", function(muted_result)
-      M.apply(item, trim(vol_result), trim(muted_result))
+      M.apply(item, util.trim(vol_result), util.trim(muted_result))
     end)
   end)
 end
@@ -48,7 +45,7 @@ end
 function M.register(item)
   item:subscribe("volume_change", function(env)
     sbar.exec("osascript -e 'output muted of (get volume settings)' 2>/dev/null", function(muted_result)
-      M.apply(item, env.INFO, trim(muted_result))
+      M.apply(item, env.INFO, util.trim(muted_result))
     end)
   end)
 
