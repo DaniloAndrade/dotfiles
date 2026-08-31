@@ -39,7 +39,7 @@ function M.register(workspace_items)
                 string = table.concat(icon_list, " "),
                 drawing = true,
                 background = { drawing = true },
-                font = "sketchybar-app-font:Regular:16.0",
+                font = "sketchybar-app-font:Regular:12.0",
               },
             })
           end
