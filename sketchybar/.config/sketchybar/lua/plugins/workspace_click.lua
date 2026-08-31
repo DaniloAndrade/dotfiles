@@ -40,6 +40,7 @@ function M.register(workspace_items)
                 drawing = true,
                 background = { drawing = true },
                 font = "sketchybar-app-font:Regular:12.0",
+                y_offset = -1,
               },
             })
           end
