@@ -51,18 +51,7 @@ sketchybar --default \
   padding_right=3
 
 # ------------------------------------------------------------------------------
-# 3. Load Modular Items
-# ------------------------------------------------------------------------------
-# Left: Workspaces & Window Manager
-source "$CONFIG_DIR/items/mode.sh"
-
-# ------------------------------------------------------------------------------
-# 4. Initial Sync & State Updates
-# ------------------------------------------------------------------------------
-"$CONFIG_DIR/plugins/aerospace_mode.sh"
-
-# ------------------------------------------------------------------------------
-# 5. Workspace subsystem — Lua companion process (frente D, em migração)
+# 3. Widgets — companion Lua (processo persistente)
 # ------------------------------------------------------------------------------
 # Processo separado e persistente (mesmo padrão do borders neste repo) — só
 # ele fica inscrito nos eventos dos workspaces, sem fork de bash/jq por
