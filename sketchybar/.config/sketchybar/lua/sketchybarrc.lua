@@ -5,6 +5,51 @@ package.path = package.path .. ";" .. os.getenv("HOME") .. "/.config/sketchybar/
 
 sbar = require("sketchybar")
 local util = require("util")
+local colors = require("colors")
+
+-- 1. Global Bar Properties (Floating Island Acrylic) — ported from the bash
+-- sketchybarrc's block 1 (`sketchybar --bar ...`).
+sbar.bar({
+  position = "top",
+  height = 36,
+  blur_radius = 25,
+  color = colors.BAR,
+  corner_radius = 11,
+  margin = 10,
+  y_offset = 6,
+  padding_left = 6,
+  padding_right = 6,
+  border_color = colors.BORDER,
+  border_width = 1,
+  topmost = "window",
+  sticky = true,
+})
+
+-- 2. Global Item Defaults (JetBrainsMono Nerd Font) — ported from block 2
+-- (`sketchybar --default ...`). Applies to every item added below.
+sbar.default({
+  icon = {
+    font = "JetBrainsMono Nerd Font:Bold:13.0",
+    color = colors.ACCENT,
+    padding_left = 6,
+    padding_right = 6,
+  },
+  label = {
+    font = "JetBrainsMono Nerd Font:Bold:12.0",
+    color = colors.FG,
+    padding_right = 6,
+  },
+  background = {
+    color = colors.BG_CONTAINER,
+    corner_radius = 6,
+    height = 24,
+    border_color = colors.BORDER,
+    border_width = 1,
+    drawing = true,
+  },
+  padding_left = 3,
+  padding_right = 3,
+})
 
 sbar.begin_config()
 local spaces = require("items.spaces")
