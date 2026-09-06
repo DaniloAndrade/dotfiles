@@ -149,3 +149,29 @@ por um arquivo real, dessincronizando do repo sem aviso.
 - **borders** — [JankyBorders](https://github.com/FelixKratz/JankyBorders) (`brew install felixkratz/formulae/borders`), `bordersrc`. Desenha uma borda violeta com `glow()` (largura 8.0) ao redor da janela focada; janelas não-focadas ficam sem borda. Cor escolhida por contraste WCAG (~4.6:1 contra branco e preto) — o cyan accent do tema coolnight falhou (~2:1 contra fundos claros). Sem cor por modo do AeroSpace (decisão explícita — o indicador de modo já existe na sketchybar) e sem blacklist de apps. Sobe automaticamente junto com o AeroSpace via `after-startup-command` (ver bullet do aerospace acima) — não precisa mais iniciar manualmente
 - **navi** — cheatsheets do [navi](https://github.com/denisidoro/navi) para consultar os atalhos e customizações deste repositório (`navi` ou `Ctrl+G` no shell). Veja [navi/README.md](navi/README.md) para a convenção dos `.cheat` e como mantê-los atualizados
 - **zellij** — configuração do [Zellij](https://zellij.dev) (`config.kdl`, tema `coolnight`, layouts). `LEADER+e` no WezTerm entra na sessão do projeto atual (ou abre o session-manager pra criar uma nova); layouts de desenvolvimento prontos pra `rust`, `go`, `java` e `web` (editor Helix + lazygit + pane de agente de IA + shell). Barra de tabs/status via plugin [zjstatus](https://github.com/dj95/zjstatus) (baixado automaticamente pelo Zellij no primeiro uso, pinado em release)
+
+## Ideias não implementadas
+
+Coisas já investigadas e decididas, mas **não construídas**. Nada aqui está no `main` — a seção existe pra não re-investigar do zero nem repetir decisões já fechadas.
+
+### aerospace — sticky floating window (apoio a compartilhamento de tela)
+
+**Problema**: ao compartilhar uma janela numa reunião, o app de comunicação (Meet, Telegram) fica num workspace e a janela apresentada em outro — não dá pra ver o chat e dirigir a demo ao mesmo tempo.
+
+**Decidido em 2026-09-06** (spike, nada implementado): a solução **não** é detectar o compartilhamento automaticamente nem criar um workspace efêmero em mosaico. É uma **sticky floating window** — uma janela flutuante que acompanha o usuário ao trocar de workspace, acionada por bind manual. Compartilhamento de tela é só o caso de uso que revelou a falta.
+
+Auto-detecção foi descartada por dois motivos, nessa ordem: não existe API suportada no macOS pra saber que há um compartilhamento ativo ([Apple Developer Forums](https://developer.apple.com/forums/thread/667549)), e — mais decisivo — ela **só pode disparar depois** que o share começou, o que garante que a plateia veja a janela ser redimensionada. Um bind manual dispara antes do picker do app de reunião, e a plateia não vê transição nenhuma.
+
+Não é nativo no AeroSpace: [issue #2](https://github.com/nikitabobko/AeroSpace/issues/2), aberta desde out/2023 (a issue aberta mais antiga do repo), ainda pendente na 0.21.3-Beta. Implementação seria em três peças que já existem no setup: o `exec-on-workspace-change` do `aerospace.toml` (hoje só chama a sketchybar) lendo um arquivo de estado com o `window-id` fixado, um bind de toggle que grava/limpa esse id, e `aerospace layout --window-id <id> floating` (o `layout` aceita `--window-id`, dá pra flutuar sem focar).
+
+**Dois fatos verificados ao vivo** (Google Meet no Chrome), que sustentam o desenho:
+
+1. Uma janela compartilhada **continua transmitindo** mesmo num workspace escondido do AeroSpace — ele não usa Spaces nativas, só move a janela pra fora da área visível, então a captura por `CGWindowID` não quebra. Mover é grátis.
+2. Uma janela flutuando **por cima** não aparece no stream de um share de janela. Sobrepor o app de comunicação não vaza nada pra plateia.
+
+> [!WARNING]
+> **Revalidar os dois fatos acima antes de implementar.** Eles foram testados com Google Meet no Chrome, que usa ScreenCaptureKit. **Zoom e Teams nativos podem usar caminho de captura diferente** — e o fato 2 é o que sustenta o desenho inteiro. Teste (~30s, numa chamada real do app de destino): compartilhe uma janela, troque de workspace do AeroSpace (deve continuar transmitindo), e arraste outra janela por cima (não deve aparecer no auto-preview). Qualquer divergência muda o desenho, não é detalhe.
+
+**Risco a validar em seguida**: [discussion #1875](https://github.com/nikitabobko/AeroSpace/discussions/1875) reporta janelas flutuantes sumindo ao trocar de workspace. Se atingir, é aí que mora o trabalho — não na lógica.
+
+Com dois monitores nada disso é necessário: `move-node-to-monitor` resolve direto.
